@@ -1,0 +1,11 @@
+services:
+  nova_qabul_bot:
+    build: .
+    container_name: nova_qabul_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # SQLite baza va Excel fayl konteyner o'chirilsa ham saqlanib qolishi uchun
+      - ./data:/app/data
+    # Bot polling rejimida ishlaydi - tashqi portga chiqarish shart emas
